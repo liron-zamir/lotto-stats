@@ -94,7 +94,7 @@ try {
   if (!r.ok) throw new Error(r.status);
   ({ draws } = await r.json());
   refresh();
-  const [no, date] = draws.at(-1), old = (Date.now() - Date.parse(date)) / 864e5 > 10;
+  const [no, date] = draws.at(-1), old = (Date.now() - Date.parse(date)) / 864e5 > 14;
   $('fresh').textContent = `${old ? 'ייתכן שהנתונים אינם עדכניים. ' : ''}ההגרלה האחרונה בנתונים: ${no}, ${fmt(date)}`;
   $('fresh').classList.toggle('bad', old);
   $('go').disabled = false;

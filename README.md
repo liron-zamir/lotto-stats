@@ -9,7 +9,7 @@
 ## נתונים
 
 - ההיסטוריה עד הגרלה 3997 מקורה בקובץ ה־CSV של מפעל הפיס, דרך העותק ב־[israel-lotto-analytics](https://github.com/oshrivexler/israel-lotto-analytics).
-- מפעל הפיס חוסם את השרתים של GitHub. לכן `scripts/update.py` קורא מדי יום את [LottoPro](https://lottopro.co.il/lotto/archive) ואת [לוטו ישיר](https://www.lottoyashir.co.il/lotto/results), ומוסיף הגרלה רק אם שניהם מציגים אותם מספרים.
+- מפעל הפיס חוסם את השרתים של GitHub. לכן `scripts/update.py` קורא בכל יום ראשון ב־08:00 (שעון ישראל) את [LottoPro](https://lottopro.co.il/lotto/archive) ואת [לוטו ישיר](https://www.lottoyashir.co.il/lotto/results), ומוסיף הגרלה רק אם שניהם מציגים אותם מספרים.
 - אם מקור משתנה, אם יש סתירה או אם אין הגרלה חדשה יותר מ־10 ימים, הריצה ב־Actions נכשלת.
 
 הגרלת הלוטו אקראית, והניתוח אינו משפר את סיכויי הזכייה. הפרויקט אינו קשור למפעל הפיס.

@@ -3,7 +3,8 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 4 * * *" # every morning, Israel time
+    - cron: "0 8 * * 0" # Sundays at 08:00
+      timezone: "Asia/Jerusalem"
   workflow_dispatch:
 concurrency:
   group: pages
