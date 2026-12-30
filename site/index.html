@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>טור לוטו לפי שכיחויות</title>
+<meta name="description" content="לחיצה אחת נותנת טור לוטו לפי שכיחות המספרים בהגרלות הלוטו הישראלי.">
+<meta name="theme-color" content="#eaf1ed">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23d13f27'/%3E%3Ccircle cx='16' cy='16' r='7' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Fredoka:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>טור לוטו לפי שכיחויות</h1>
+  <p id="fresh" class="fresh">טוען את תוצאות ההגרלות…</p>
+</header>
+<main>
+  <section class="play" aria-label="יצירת טור">
+    <div id="balls" class="balls" dir="ltr" aria-hidden="true"></div>
+    <p id="say" class="sr-only" aria-live="polite"></p>
+    <div class="actions">
+      <button id="go" class="go" type="button" disabled>תן לי טור</button>
+      <button id="copy" class="ghost" type="button" disabled>העתקה</button>
+    </div>
+    <fieldset>
+      <legend>שיטת הבחירה</legend>
+      <div class="seg">
+        <label><input type="radio" name="method" value="weighted" checked><span>עדיפות לנפוצים</span></label>
+        <label><input type="radio" name="method" value="mix"><span>נפוצים ונדירים</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>הגרלות לניתוח</legend>
+      <div class="seg">
+        <label><input type="radio" name="range" value="all" checked><span>כל ההיסטוריה</span></label>
+        <label><input type="radio" name="range" value="100"><span>100 אחרונות</span></label>
+      </div>
+    </fieldset>
+    <p id="how" class="note"></p>
+    <div id="past" hidden>
+      <div class="row"><h2>הטורים שלך</h2>
+        <span><button id="copyAll" class="link" type="button">העתקת הכול</button><button id="clear" class="link" type="button">ניקוי</button></span></div>
+      <ol id="list"></ol>
+    </div>
+  </section>
+  <section class="stats" aria-labelledby="st">
+    <h2 id="st">כמה פעמים עלה כל מספר</h2>
+    <p id="statNote" class="note"></p>
+    <ul id="grid" class="grid"></ul>
+    <h3>המספר החזק</h3>
+    <ul id="strongGrid" class="grid strong"></ul>
+  </section>
+</main>
+<footer>
+  <p>כל טור הוא בעל אותו סיכוי לזכות בפרס הראשון: 1 ל־16,273,488. תוצאות העבר אינן משפיעות על ההגרלה הבאה, והדף מיועד להנאה בלבד. ההשתתפות בהגרלות מגיל 18.</p>
+  <p>הנתונים נלקחו מקובץ התוצאות של מפעל הפיס, ומתעדכנים מדי יום לאחר הצלבה בין <a href="https://lottopro.co.il/lotto/archive">LottoPro</a> ל<a href="https://www.lottoyashir.co.il/lotto/results">לוטו ישיר</a>. הדף אינו קשור למפעל הפיס. את התוצאות המחייבות יש לבדוק <a href="https://www.pais.co.il/lotto/archive.aspx">באתר מפעל הפיס</a>.</p>
+</footer>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
